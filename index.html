@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dharani House — Track &amp; Field Roster</title>
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --card: #fdfbf7;
+      --ink: #2b2118;
+      --muted: #6b5b4d;
+      --line: #dcd3c4;
+      --green-dark: #28462a;
+      --green: #38663b;
+      --green-hover: #2b502e;
+      --green-soft: #eaf2e8;
+      --brown: #6d4c3d;
+      --brown-soft: #f5ede6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #28462a 0%, #3d6338 55%, #6d4c3d 100%);
+      color: #fdfbf7;
+      padding: 28px 28px 24px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(40, 70, 42, 0.22);
+      border-bottom: 4px solid #593c2e;
+    }
+    .house-pill {
+      display: inline-block;
+      background: rgba(253, 251, 247, 0.16);
+      border: 1px solid rgba(253, 251, 247, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .hero p { margin: 0; opacity: 0.92; font-size: 0.95rem; }    .pills { display: flex; gap: 10px; }
+    .pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1.5px solid #c9beae;
+      border-radius: 9px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .pill input { accent-color: var(--green); margin: 0; }
+    .pill:has(input:checked) {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--green);
+      color: #fdfbf7;
+      border: none;
+      border-radius: 11px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+      box-shadow: 0 4px 12px rgba(40, 70, 42, 0.2);
+    }
+    .btn:hover { background: var(--green-hover); }
+    .btn:disabled { opacity: 0.65; cursor: wait; }
+    .btn-secondary {
+      background: var(--brown-soft);
+      color: var(--brown);
+      border: 1px solid #cbb8a8;
+      box-shadow: none;
+      margin-top: 10px;
+    }
+    .btn-secondary:hover { background: #ebd9cb; }    .hidden { display: none; }
+    .success-box { text-align: center; padding: 32px 24px; }
+    .badge {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid #b7d1b4;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    pre.summary {
+      text-align: left;
+      background: #f7f4ed;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      margin: 16px 0;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="house-pill">Dharani House &bull; Earth</div>
+    <h1>Track &amp; Field — Participation Roster</h1>
+    <p>Enter each Dharani House candidate's full name and grade (e.g., <em>Aarav Sharma — Grade 10</em>).</p>
+  </div>
+
+  <form id="rosterForm">
+    <div class="card">
+      <h2 class="sec-title">1. House &amp; Category Details</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="house">House Name</label>
+          <input type="text" id="house" name="House Name" value="Dharani House" readonly />
+        </div>
+        <div class="field">
+          <label>Category <span class="req">*</span></label>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="Category" value="Boys" required /> Boys</label>
+            <label class="pill"><input type="radio" name="Category" value="Girls" /> Girls</label>
+          </div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px;">
+        <label for="captain">Submitted By (House Captain / Coordinator) <span class="req">*</span></label>
+        <input type="text" id="captain" name="Submitted By" placeholder="Full Name" required />
+      </div>
+    </div>    <div class="card">
+      <h2 class="sec-title">2. Field Events</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="sp1">Shotput — 1st Candidate (Name &amp; Grade) <span class="req">*</span></label>
+          <input type="text" id="sp1" name="Shotput (1st)" placeholder="e.g., Rohan Verma - Grade 10" required />
+        </div>
+        <div class="field">
+          <label for="sp2">Shotput — 2nd Candidate (Name &amp; Grade) <span class="req">*</span></label>
+          <input type="text" id="sp2" name="Shotput (2nd)" placeholder="e.g., Kabir Nair - Grade 9" required />
+        </div>
+        <div class="field">
+          <label for="sbj1">Standing Broad Jump — 1st Candidate (Name &amp; Grade) <span class="req">*</span></label>
+          <input type="text" id="sbj1" name="Standing Broad Jump (1st)" placeholder="e.g., Dev Patel - Grade 10" required />
+        </div>
+        <div class="field">
+          <label for="sbj2">Standing Broad Jump — 2nd Candidate (Name &amp; Grade) <span class="req">*</span></label>
+          <input type="text" id="sbj2" name="Standing Broad Jump (2nd)" placeholder="e.g., Ishaan Rao - Grade 8" required />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec-title">3. Track Events</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="m100">100m — Candidate (Name &amp; Grade) <span class="req">*</span></label>
+          <input type="text" id="m100" name="100m" placeholder="e.g., Arjun Mehta - Grade 10" required />
+        </div>
+        <div class="field">
+          <label for="m200">200m — Candidate (Name &amp; Grade) <span class="req">*</span></label>
+          <input type="text" id="m200" name="200m" placeholder="e.g., Siddharth Joshi - Grade 9" required />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec-title">4. Relay Team</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="r1">First Leg — Candidate (Name &amp; Grade) <span class="req">*</span></label>
+          <input type="text" id="r1" name="Relay - First Leg" placeholder="Name &amp; Grade" required />
+        </div>
+        <div class="field">
+          <label for="r2">Second Leg — Candidate (Name &amp; Grade) <span class="req">*</span></label>
+          <input type="text" id="r2" name="Relay - Second Leg" placeholder="Name &amp; Grade" required />
+        </div>
+        <div class="field">
+          <label for="r3">Third Leg — Candidate (Name &amp; Grade) <span class="req">*</span></label>
+          <input type="text" id="r3" name="Relay - Third Leg" placeholder="Name &amp; Grade" required />
+        </div>
+        <div class="field">
+          <label for="r4">Anchor Leg — Candidate (Name &amp; Grade) <span class="req">*</span></label>
+          <input type="text" id="r4" name="Relay - Anchor Leg" placeholder="Name &amp; Grade" required />
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn" id="submitBtn">Submit Dharani House Roster</button>
+  </form>    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--brown);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(43, 33, 24, 0.05);
+    }
+    .sec-title {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #3f3126; }
+    label span.req { color: #b91c1c; }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c9beae;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input[type="text"][readonly] {
+      background: var(--brown-soft);
+      color: var(--brown);
+      font-weight: 700;
+      border-color: #cbb8a8;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(56, 102, 59, 0.18);
+    }  <div class="card success-box hidden" id="successBox">
+    <div class="badge" id="statusBadge">Dharani House Roster Recorded</div>
+    <h2 style="margin:0 0 6px;">Submission Confirmed</h2>
+    <p style="margin:0;color:var(--muted);font-size:0.93rem;" id="statusSub">Here is your formatted roster summary:</p>
+    <pre class="summary" id="summaryText"></pre>
+    <button type="button" class="btn" id="copyBtn">Copy Roster for WhatsApp</button>
+    <button type="button" class="btn btn-secondary" id="resetBtn">Submit Another Category (Boys / Girls)</button>
+  </div>
+</div>
+
+<script>
+  const RECEIVER_EMAIL = "Vihaanmnaik11@gmail.com";
+  const CC_EMAILS = ""; // Add comma-separated emails here anytime to CC or route copies
+  const form = document.getElementById("rosterForm");
+  const successBox = document.getElementById("successBox");
+  const summaryText = document.getElementById("summaryText");
+  const submitBtn = document.getElementById("submitBtn");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+    const fd = new FormData(form);
+    const lines = [];
+    const payload = { _subject: `Dharani House Sports Roster (${fd.get("Category")})`, _template: "table" };
+    if (CC_EMAILS.trim()) payload._cc = CC_EMAILS.trim();
+    for (const [k, v] of fd.entries()) {
+      lines.push(`*${k}:* ${v}`);
+      payload[k] = v;
+    }
+    if (RECEIVER_EMAIL && RECEIVER_EMAIL !== "YOUR_EMAIL_HERE") {
+      try {
+        await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(RECEIVER_EMAIL)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        document.getElementById("statusBadge").textContent = "Sent to Organizer Email";
+      } catch (_) {
+        document.getElementById("statusBadge").textContent = "Saved Locally (Offline)";
+      }
+    }
+    summaryText.textContent = lines.join("\n");
+    form.classList.add("hidden");
+    successBox.classList.remove("hidden");
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Dharani House Roster";
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", () => {
+    navigator.clipboard.writeText(summaryText.textContent);
+    document.getElementById("copyBtn").textContent = "Copied!";
+    setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Roster for WhatsApp", 2000);
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    form.reset();
+    successBox.classList.add("hidden");
+    form.classList.remove("hidden");
+  });
+</script>
+</body>
+</html>
