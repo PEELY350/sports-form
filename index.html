@@ -268,7 +268,7 @@
       <p style="margin:0 0 12px;font-size:0.9rem;">
         Status: <strong id="modStatusLabel">Loading...</strong> &bull;
         Total Responses: <strong id="modCountLabel">0</strong> &bull;
-        <a id="modSheetLink" href="#" target="_blank" style="color:var(--green);font-weight:700;">Open Google Sheet</a>
+        <a id="downloadCsvBtn" href="#" style="color:var(--green);font-weight:700;">Download CSV</a>
       </p>
       <div class="grid-2">
         <button type="button" class="btn btn-brown" id="toggleCloseBtn">Close Form &amp; Email Roster</button>
@@ -374,8 +374,10 @@
   });
 
   // Mod Panel Logic
+  const ORGANIZER_EMAIL = "vihaanmnaik11@gmail.com";
   let activePin = "";
   let currentClosed = false;
+  let cachedRows = [];
   const modPanel = document.getElementById("modPanel");
   document.getElementById("openModLink").addEventListener("click", () => {
     modPanel.classList.toggle("hidden");
@@ -383,17 +385,30 @@
   });
   if (new URLSearchParams(location.search).get("mod") === "1") modPanel.classList.remove("hidden");
 
+  async function sendCompiledEmail(digest, count, reason) {
+    const payload = Object.assign({
+      _subject: `Dharani House Final Sports Roster (${count} entries)`,
+      _template: "table",
+      "Trigger": reason
+    }, digest);
+    await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ORGANIZER_EMAIL)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  }
+
   async function loadModDashboard(pin) {
     const res = await fetch(`${SCRIPT_URL}?action=admin&pin=${encodeURIComponent(pin)}`);
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || "Wrong PIN");
     activePin = pin;
     currentClosed = data.isClosed;
+    cachedRows = data.rows || [];
     document.getElementById("modLogin").classList.add("hidden");
     document.getElementById("modControls").classList.remove("hidden");
     document.getElementById("modStatusLabel").textContent = data.isClosed ? "CLOSED" : "OPEN";
     document.getElementById("modCountLabel").textContent = data.count;
-    document.getElementById("modSheetLink").href = data.sheetUrl;
     document.getElementById("toggleCloseBtn").textContent = data.isClosed ? "Reopen Form" : "Close Form & Email Roster";
     if (data.closeAt) {
       const d = new Date(data.closeAt);
@@ -401,8 +416,20 @@
       document.getElementById("closeTimeInput").value = localIso;
     }
     const tbody = document.getElementById("modTableBody");
-    tbody.innerHTML = data.rows.map(r => `<tr><td>${r.timestamp}</td><td>${r.submittedBy}</td><td>${r.category}</td><td>${r.events}</td></tr>`).join("") || "<tr><td colspan='4'>No entries yet</td></tr>";
+    tbody.innerHTML = cachedRows.map(r => `<tr><td>${r.timestamp}</td><td>${r.submittedBy}</td><td>${r.category}</td><td>${r.events}</td></tr>`).join("") || "<tr><td colspan='4'>No entries yet</td></tr>";
   }
+
+  document.getElementById("downloadCsvBtn").addEventListener("click", (e) => {
+    e.preventDefault();
+    const esc = v => `"${String(v || "").replace(/"/g, '""')}"`;
+    const csv = ["Timestamp,Submitted By,House Name,Category,Selected Events"]
+      .concat(cachedRows.map(r => [r.timestamp, r.submittedBy, r.house, r.category, r.events].map(esc).join(",")))
+      .join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = "dharani-house-roster.csv";
+    a.click();
+  });
 
   document.getElementById("modUnlockBtn").addEventListener("click", async () => {
     const pin = document.getElementById("modPinInput").value.trim();
@@ -413,13 +440,15 @@
 
   document.getElementById("toggleCloseBtn").addEventListener("click", async () => {
     const nextClosed = !currentClosed;
-    await apiPost({ action: "setStatus", pin: activePin, isClosed: nextClosed, sendDigestNow: nextClosed });
+    const resp = await apiPost({ action: "setStatus", pin: activePin, isClosed: nextClosed, markSent: nextClosed });
+    if (nextClosed && resp.digest) await sendCompiledEmail(resp.digest, resp.count, "Closed Manually by Mod");
     await loadModDashboard(activePin);
     alert(nextClosed ? "Form closed and compiled roster emailed to vihaanmnaik11@gmail.com!" : "Form reopened!");
   });
 
   document.getElementById("sendDigestBtn").addEventListener("click", async () => {
-    await apiPost({ action: "sendDigest", pin: activePin });
+    const resp = await apiPost({ action: "getDigest", pin: activePin });
+    if (resp.digest) await sendCompiledEmail(resp.digest, resp.count, "Manual Roster Request");
     alert("Compiled roster email sent to vihaanmnaik11@gmail.com!");
   });
 
