@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dharani House — Track &amp; Field Roster</title>
+  <title>Dharani House — Track &amp; Field Sign-Up</title>
   <style>
     :root {
       --bg: #f3efe6;
@@ -27,8 +27,7 @@
       line-height: 1.5;
       padding: 24px 16px 64px;
     }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    .hero {
+    .wrap { max-width: 720px; margin: 0 auto; }    .hero {
       background: linear-gradient(135deg, #28462a 0%, #3d6338 55%, #6d4c3d 100%);
       color: #fdfbf7;
       padding: 28px 28px 24px;
@@ -51,7 +50,15 @@
     }
     .hero h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; }
     .hero p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
-    .card {
+    .deadline-bar {
+      margin-top: 12px;
+      display: inline-block;
+      background: rgba(0,0,0,0.22);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }    .card {
       background: var(--card);
       border: 1px solid var(--line);
       border-top: 3px solid var(--brown);
@@ -65,9 +72,6 @@
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--green-dark);
-      display: flex;
-      align-items: center;
-      gap: 8px;
       border-bottom: 1px solid var(--line);
       padding-bottom: 10px;
     }
@@ -75,9 +79,9 @@
     @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
     .field { margin-bottom: 14px; }
     .field:last-child { margin-bottom: 0; }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #3f3126; }
-    label span.req { color: #b91c1c; }
-    input[type="text"] {
+    label.lbl { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #3f3126; }
+    span.req { color: #b91c1c; }
+    input[type="text"], input[type="password"], input[type="datetime-local"] {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #c9beae;
@@ -85,29 +89,20 @@
       font-size: 0.95rem;
       color: var(--ink);
       background: #ffffff;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
     input[type="text"][readonly] {
       background: var(--brown-soft);
       color: var(--brown);
       font-weight: 700;
       border-color: #cbb8a8;
-    }
-    input[type="text"]:focus {
-      outline: none;
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(56, 102, 59, 0.18);
-    }
-    .pills { display: flex; gap: 10px; }
-    .pill {
-      flex: 1;
+    }    .pills { display: flex; gap: 10px; }
+    .pill, .chk-card {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 14px;
+      gap: 10px;
+      padding: 12px 14px;
       border: 1.5px solid #c9beae;
-      border-radius: 9px;
+      border-radius: 10px;
       background: #fff;
       cursor: pointer;
       font-weight: 600;
@@ -115,36 +110,37 @@
       user-select: none;
       transition: all 0.15s;
     }
-    .pill input { accent-color: var(--green); margin: 0; }
-    .pill:has(input:checked) {
+    .pill { flex: 1; justify-content: center; padding: 10px 14px; }
+    .pill input, .chk-card input { width: 18px; height: 18px; accent-color: var(--green); margin: 0; }
+    .pill:has(input:checked), .chk-card:has(input:checked) {
       border-color: var(--green);
       background: var(--green-soft);
       color: var(--green-dark);
     }
+    .chk-sub { display: block; font-size: 0.78rem; font-weight: 500; color: var(--muted); }
     .btn {
       width: 100%;
-      padding: 14px 20px;
+      padding: 13px 18px;
       background: var(--green);
       color: #fdfbf7;
       border: none;
       border-radius: 11px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s;
-      box-shadow: 0 4px 12px rgba(40, 70, 42, 0.2);
     }
     .btn:hover { background: var(--green-hover); }
-    .btn:disabled { opacity: 0.65; cursor: wait; }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn-brown { background: var(--brown); }
+    .btn-brown:hover { background: #583c30; }
     .btn-secondary {
       background: var(--brown-soft);
       color: var(--brown);
       border: 1px solid #cbb8a8;
-      box-shadow: none;
       margin-top: 10px;
-    }
-    .btn-secondary:hover { background: #ebd9cb; }    .hidden { display: none; }
-    .success-box { text-align: center; padding: 32px 24px; }
+    }    .err { color: #b91c1c; font-size: 0.88rem; font-weight: 600; margin-bottom: 12px; }
+    .hidden { display: none !important; }
+    .center-box { text-align: center; padding: 32px 24px; }
     .badge {
       display: inline-block;
       background: var(--green-soft);
@@ -156,6 +152,7 @@
       font-size: 0.85rem;
       margin-bottom: 10px;
     }
+    .badge-closed { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
     pre.summary {
       text-align: left;
       background: #f7f4ed;
@@ -165,158 +162,273 @@
       font-size: 0.86rem;
       white-space: pre-wrap;
       margin: 16px 0;
-      color: var(--ink);
     }
+    .footer-mod { text-align: center; margin-top: 24px; font-size: 0.82rem; color: var(--muted); }
+    .footer-mod a { color: var(--brown); font-weight: 600; text-decoration: none; cursor: pointer; }
+    table.mod-tbl { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 12px; }
+    table.mod-tbl th, table.mod-tbl td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; }
+    table.mod-tbl th { background: var(--brown-soft); color: var(--brown); }
   </style>
-</head>
-<body>
+</head><body>
 <div class="wrap">
   <div class="hero">
     <div class="house-pill">Dharani House &bull; Earth</div>
-    <h1>Track &amp; Field — Participation Roster</h1>
-    <p>Enter each Dharani House candidate's full name and grade (e.g., <em>Aarav Sharma — Grade 10</em>).</p>
+    <h1>Track &amp; Field — Event Sign-Up</h1>
+    <p>Enter your name &amp; grade, select Boy or Girl, and tick the events you want to participate in.</p>
+    <div class="deadline-bar hidden" id="deadlineBanner"></div>
+  </div>
+
+  <div class="card center-box hidden" id="closedBox">
+    <div class="badge badge-closed">Sign-Ups Closed</div>
+    <h2 style="margin:0 0 8px;">Dharani House Entries Are Now Closed</h2>
+    <p style="margin:0;color:var(--muted);font-size:0.94rem;">The submission window for Track &amp; Field has ended. Contact the Dharani House Captain for any late changes.</p>
   </div>
 
   <form id="rosterForm">
     <div class="card">
-      <h2 class="sec-title">1. House &amp; Category Details</h2>
-      <div class="grid-2">
+      <h2 class="sec-title">1. Participant Details</h2>
+      <div class="field">
+        <label class="lbl" for="submittedBy">Submitted By (Full Name &amp; Grade) <span class="req">*</span></label>
+        <input type="text" id="submittedBy" placeholder="e.g., Aarav Sharma - Grade 10" required />
+      </div>
+      <div class="grid-2" style="margin-top:14px;">
         <div class="field">
-          <label for="house">House Name</label>
-          <input type="text" id="house" name="House Name" value="Dharani House" readonly />
+          <label class="lbl" for="house">House Name</label>
+          <input type="text" id="house" value="Dharani House" readonly />
         </div>
         <div class="field">
-          <label>Category</label>
+          <label class="lbl">Category <span class="req">*</span></label>
           <div class="pills">
-            <label class="pill"><input type="radio" name="Category" value="Boys" /> Boys</label>
-            <label class="pill"><input type="radio" name="Category" value="Girls" /> Girls</label>
+            <label class="pill"><input type="checkbox" class="cat-chk" value="Boy" /> Boy</label>
+            <label class="pill"><input type="checkbox" class="cat-chk" value="Girl" /> Girl</label>
           </div>
         </div>
       </div>
-      <div class="field" style="margin-top:14px;">
-        <label for="captain">Submitted By (House Captain / Coordinator)</label>
-        <input type="text" id="captain" name="Submitted By" placeholder="Full Name" />
-      </div>
     </div>    <div class="card">
-      <h2 class="sec-title">2. Field Events</h2>
+      <h2 class="sec-title">2. Field Events <span class="req">*</span></h2>
       <div class="grid-2">
-        <div class="field">
-          <label for="sp1">Shotput — 1st Candidate (Name &amp; Grade)</label>
-          <input type="text" id="sp1" name="Shotput (1st)" placeholder="e.g., Rohan Verma - Grade 10" />
-        </div>
-        <div class="field">
-          <label for="sp2">Shotput — 2nd Candidate (Name &amp; Grade)</label>
-          <input type="text" id="sp2" name="Shotput (2nd)" placeholder="e.g., Kabir Nair - Grade 9" />
-        </div>
-        <div class="field">
-          <label for="sbj1">Standing Broad Jump — 1st Candidate (Name &amp; Grade)</label>
-          <input type="text" id="sbj1" name="Standing Broad Jump (1st)" placeholder="e.g., Dev Patel - Grade 10" />
-        </div>
-        <div class="field">
-          <label for="sbj2">Standing Broad Jump — 2nd Candidate (Name &amp; Grade)</label>
-          <input type="text" id="sbj2" name="Standing Broad Jump (2nd)" placeholder="e.g., Ishaan Rao - Grade 8" />
-        </div>
+        <label class="chk-card">
+          <input type="checkbox" name="Event" value="Shotput" />
+          <span>Shotput<span class="chk-sub">2 spots available</span></span>
+        </label>
+        <label class="chk-card">
+          <input type="checkbox" name="Event" value="Standing Broad Jump" />
+          <span>Standing Broad Jump<span class="chk-sub">2 spots available</span></span>
+        </label>
       </div>
     </div>
 
     <div class="card">
-      <h2 class="sec-title">3. Track Events</h2>
+      <h2 class="sec-title">3. Track Events <span class="req">*</span></h2>
       <div class="grid-2">
-        <div class="field">
-          <label for="m100">100m — Candidate (Name &amp; Grade)</label>
-          <input type="text" id="m100" name="100m" placeholder="e.g., Arjun Mehta - Grade 10" />
-        </div>
-        <div class="field">
-          <label for="m200">200m — Candidate (Name &amp; Grade)</label>
-          <input type="text" id="m200" name="200m" placeholder="e.g., Siddharth Joshi - Grade 9" />
-        </div>
+        <label class="chk-card">
+          <input type="checkbox" name="Event" value="100m" />
+          <span>100m Sprint<span class="chk-sub">1 spot available</span></span>
+        </label>
+        <label class="chk-card">
+          <input type="checkbox" name="Event" value="200m" />
+          <span>200m Sprint<span class="chk-sub">1 spot available</span></span>
+        </label>
       </div>
     </div>
 
     <div class="card">
-      <h2 class="sec-title">4. Relay Team</h2>
+      <h2 class="sec-title">4. Relay Team <span class="req">*</span></h2>
       <div class="grid-2">
-        <div class="field">
-          <label for="r1">First Leg — Candidate (Name &amp; Grade)</label>
-          <input type="text" id="r1" name="Relay - First Leg" placeholder="Name &amp; Grade" />
-        </div>
-        <div class="field">
-          <label for="r2">Second Leg — Candidate (Name &amp; Grade)</label>
-          <input type="text" id="r2" name="Relay - Second Leg" placeholder="Name &amp; Grade" />
-        </div>
-        <div class="field">
-          <label for="r3">Third Leg — Candidate (Name &amp; Grade)</label>
-          <input type="text" id="r3" name="Relay - Third Leg" placeholder="Name &amp; Grade" />
-        </div>
-        <div class="field">
-          <label for="r4">Anchor Leg — Candidate (Name &amp; Grade)</label>
-          <input type="text" id="r4" name="Relay - Anchor Leg" placeholder="Name &amp; Grade" />
-        </div>
+        <label class="chk-card"><input type="checkbox" name="Event" value="Relay - First Leg" /><span>Relay — First Leg</span></label>
+        <label class="chk-card"><input type="checkbox" name="Event" value="Relay - Second Leg" /><span>Relay — Second Leg</span></label>
+        <label class="chk-card"><input type="checkbox" name="Event" value="Relay - Third Leg" /><span>Relay — Third Leg</span></label>
+        <label class="chk-card"><input type="checkbox" name="Event" value="Relay - Anchor Leg" /><span>Relay — Anchor Leg</span></label>
       </div>
     </div>
 
-    <button type="submit" class="btn" id="submitBtn">Submit Dharani House Roster</button>
-  </form>
-
-  <div class="card success-box hidden" id="successBox">
-    <div class="badge" id="statusBadge">Dharani House Roster Recorded</div>
+    <p class="err hidden" id="formErr"></p>
+    <button type="submit" class="btn" id="submitBtn">Submit Dharani House Entry</button>
+  </form>  <div class="card center-box hidden" id="successBox">
+    <div class="badge" id="statusBadge">Recorded in Dharani House Roster</div>
     <h2 style="margin:0 0 6px;">Submission Confirmed</h2>
-    <p style="margin:0;color:var(--muted);font-size:0.93rem;" id="statusSub">Here is your formatted roster summary:</p>
+    <p style="margin:0;color:var(--muted);font-size:0.93rem;">Your entry has been saved. Here is your receipt:</p>
     <pre class="summary" id="summaryText"></pre>
-    <button type="button" class="btn" id="copyBtn">Copy Roster for WhatsApp</button>
-    <button type="button" class="btn btn-secondary" id="resetBtn">Submit Another Category (Boys / Girls)</button>
+    <button type="button" class="btn" id="copyBtn">Copy Entry for WhatsApp</button>
+    <button type="button" class="btn btn-secondary" id="resetBtn">Submit Another Entry</button>
   </div>
+
+  <div class="card hidden" id="modPanel">
+    <h2 class="sec-title">Mod Control Panel — Dharani House</h2>
+    <div id="modLogin">
+      <div class="field">
+        <label class="lbl" for="modPinInput">Mod PIN</label>
+        <input type="password" id="modPinInput" placeholder="Enter Mod PIN" />
+      </div>
+      <button type="button" class="btn btn-brown" id="modUnlockBtn">Unlock Mod Controls</button>
+      <p class="err hidden" id="modErr" style="margin-top:8px;"></p>
+    </div>
+
+    <div id="modControls" class="hidden">
+      <p style="margin:0 0 12px;font-size:0.9rem;">
+        Status: <strong id="modStatusLabel">Loading...</strong> &bull;
+        Total Responses: <strong id="modCountLabel">0</strong> &bull;
+        <a id="modSheetLink" href="#" target="_blank" style="color:var(--green);font-weight:700;">Open Google Sheet</a>
+      </p>
+      <div class="grid-2">
+        <button type="button" class="btn btn-brown" id="toggleCloseBtn">Close Form &amp; Email Roster</button>
+        <button type="button" class="btn" id="sendDigestBtn">Email Compiled Roster Now</button>
+      </div>
+      <div class="field" style="margin-top:16px;">
+        <label class="lbl" for="closeTimeInput">Schedule Auto-Close &amp; Auto-Email Digest</label>
+        <div class="grid-2">
+          <input type="datetime-local" id="closeTimeInput" />
+          <button type="button" class="btn btn-secondary" style="margin-top:0;" id="saveScheduleBtn">Set Auto-Close Time</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="mod-tbl">
+          <thead><tr><th>Time</th><th>Name &amp; Grade</th><th>Category</th><th>Events</th></tr></thead>
+          <tbody id="modTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-mod"><a id="openModLink">Mod Controls</a></div>
 </div>
 
 <script>
-  const RECEIVER_EMAIL = "vihaanmnaik11@gmail.com";
-  const CC_EMAILS = ""; // Add comma-separated emails here anytime to CC or route copies
+  const DEPLOY_ID = "AKfycbzy4QGMkgj5S5dUh_uZh6ENGR1xSUS7fBRuSL0snX50VAZ97pLimvGs42PWlg2o-lY0JQ";
+  const SCRIPT_URL = ["https:/", "script.google.com", "macros", "s", DEPLOY_ID, "exec"].join("/");
   const form = document.getElementById("rosterForm");
+  const closedBox = document.getElementById("closedBox");
   const successBox = document.getElementById("successBox");
   const summaryText = document.getElementById("summaryText");
   const submitBtn = document.getElementById("submitBtn");
+  const formErr = document.getElementById("formErr");
+  const catBoxes = document.querySelectorAll(".cat-chk");
+
+  catBoxes.forEach(b => b.addEventListener("change", () => {
+    if (b.checked) catBoxes.forEach(o => { if (o !== b) o.checked = false; });
+  }));
+
+  async function apiPost(payload) {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return res.json();
+  }
+
+  async function checkPublicState() {
+    try {
+      const res = await fetch(SCRIPT_URL);
+      const data = await res.json();
+      if (data.isClosed) {
+        form.classList.add("hidden");
+        closedBox.classList.remove("hidden");
+      } else if (data.closeAt) {
+        const dt = new Date(data.closeAt);
+        const banner = document.getElementById("deadlineBanner");
+        banner.textContent = "Closes automatically on " + dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+        banner.classList.remove("hidden");
+      }
+    } catch (_) {}
+  }
+  checkPublicState();
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    formErr.classList.add("hidden");
+    const cat = [...catBoxes].find(c => c.checked)?.value;
+    const events = [...document.querySelectorAll('input[name="Event"]:checked')].map(el => el.value);
+    if (!cat) { formErr.textContent = "Please check either Boy or Girl."; formErr.classList.remove("hidden"); return; }
+    if (!events.length) { formErr.textContent = "Please check at least one event."; formErr.classList.remove("hidden"); return; }
+
     submitBtn.disabled = true;
     submitBtn.textContent = "Submitting...";
-    const fd = new FormData(form);
-    const lines = [];
-    const payload = { _subject: `Dharani House Sports Roster (${fd.get("Category")})`, _template: "table" };
-    if (CC_EMAILS.trim()) payload._cc = CC_EMAILS.trim();
-    for (const [k, v] of fd.entries()) {
-      lines.push(`*${k}:* ${v}`);
-      payload[k] = v;
+    const submittedBy = document.getElementById("submittedBy").value.trim();
+    try {
+      const resp = await apiPost({ action: "submit", submittedBy, category: cat, events });
+      if (resp.closed) { form.classList.add("hidden"); closedBox.classList.remove("hidden"); return; }
+      if (!resp.ok) throw new Error(resp.error || "Submission failed");
+      summaryText.textContent = `*Submitted By:* ${submittedBy}\n*House Name:* Dharani House\n*Category:* ${cat}\n*Selected Events:* ${events.join(", ")}`;
+      form.classList.add("hidden");
+      successBox.classList.remove("hidden");
+    } catch (err) {
+      formErr.textContent = "Could not save entry: " + err.message;
+      formErr.classList.remove("hidden");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Dharani House Entry";
     }
-    if (RECEIVER_EMAIL && RECEIVER_EMAIL !== "YOUR_EMAIL_HERE") {
-      try {
-        await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(RECEIVER_EMAIL)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        document.getElementById("statusBadge").textContent = "Sent to Organizer Email";
-      } catch (_) {
-        document.getElementById("statusBadge").textContent = "Saved Locally (Offline)";
-      }
-    }
-    summaryText.textContent = lines.join("\n");
-    form.classList.add("hidden");
-    successBox.classList.remove("hidden");
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Submit Dharani House Roster";
   });
 
   document.getElementById("copyBtn").addEventListener("click", () => {
     navigator.clipboard.writeText(summaryText.textContent);
     document.getElementById("copyBtn").textContent = "Copied!";
-    setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Roster for WhatsApp", 2000);
+    setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Entry for WhatsApp", 2000);
   });
 
   document.getElementById("resetBtn").addEventListener("click", () => {
     form.reset();
     successBox.classList.add("hidden");
     form.classList.remove("hidden");
+  });
+
+  // Mod Panel Logic
+  let activePin = "";
+  let currentClosed = false;
+  const modPanel = document.getElementById("modPanel");
+  document.getElementById("openModLink").addEventListener("click", () => {
+    modPanel.classList.toggle("hidden");
+    modPanel.scrollIntoView({ behavior: "smooth" });
+  });
+  if (new URLSearchParams(location.search).get("mod") === "1") modPanel.classList.remove("hidden");
+
+  async function loadModDashboard(pin) {
+    const res = await fetch(`${SCRIPT_URL}?action=admin&pin=${encodeURIComponent(pin)}`);
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "Wrong PIN");
+    activePin = pin;
+    currentClosed = data.isClosed;
+    document.getElementById("modLogin").classList.add("hidden");
+    document.getElementById("modControls").classList.remove("hidden");
+    document.getElementById("modStatusLabel").textContent = data.isClosed ? "CLOSED" : "OPEN";
+    document.getElementById("modCountLabel").textContent = data.count;
+    document.getElementById("modSheetLink").href = data.sheetUrl;
+    document.getElementById("toggleCloseBtn").textContent = data.isClosed ? "Reopen Form" : "Close Form & Email Roster";
+    if (data.closeAt) {
+      const d = new Date(data.closeAt);
+      const localIso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      document.getElementById("closeTimeInput").value = localIso;
+    }
+    const tbody = document.getElementById("modTableBody");
+    tbody.innerHTML = data.rows.map(r => `<tr><td>${r.timestamp}</td><td>${r.submittedBy}</td><td>${r.category}</td><td>${r.events}</td></tr>`).join("") || "<tr><td colspan='4'>No entries yet</td></tr>";
+  }
+
+  document.getElementById("modUnlockBtn").addEventListener("click", async () => {
+    const pin = document.getElementById("modPinInput").value.trim();
+    const errEl = document.getElementById("modErr");
+    errEl.classList.add("hidden");
+    try { await loadModDashboard(pin); } catch (e) { errEl.textContent = e.message; errEl.classList.remove("hidden"); }
+  });
+
+  document.getElementById("toggleCloseBtn").addEventListener("click", async () => {
+    const nextClosed = !currentClosed;
+    await apiPost({ action: "setStatus", pin: activePin, isClosed: nextClosed, sendDigestNow: nextClosed });
+    await loadModDashboard(activePin);
+    alert(nextClosed ? "Form closed and compiled roster emailed to vihaanmnaik11@gmail.com!" : "Form reopened!");
+  });
+
+  document.getElementById("sendDigestBtn").addEventListener("click", async () => {
+    await apiPost({ action: "sendDigest", pin: activePin });
+    alert("Compiled roster email sent to vihaanmnaik11@gmail.com!");
+  });
+
+  document.getElementById("saveScheduleBtn").addEventListener("click", async () => {
+    const val = document.getElementById("closeTimeInput").value;
+    const iso = val ? new Date(val).toISOString() : "";
+    await apiPost({ action: "setSchedule", pin: activePin, closeAt: iso });
+    await loadModDashboard(activePin);
+    alert(iso ? "Auto-close scheduled! Form will lock and email you automatically at that time." : "Schedule cleared.");
   });
 </script>
 </body>
